@@ -1,0 +1,33 @@
+{
+  "name": "fastify-llm-api",
+  "version": "1.0.0",
+  "description": "Universal LLM-powered micro-SaaS platform using Fastify and Supabase/Postgres.",
+  "main": "app.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiagentho/fastify-llm-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aiagentho/fastify-llm-api/issues"
+  },
+  "homepage": "https://github.com/aiagentho/fastify-llm-api#readme",
+  "dependencies": {
+    "axios": "^1.11.0",
+    "dotenv": "^17.2.1",
+    "fastify": "^5.4.0",
+    "mustache": "^4.2.0",
+    "openai": "^5.11.0",
+    "pg": "^8.16.3"
+  }
+}

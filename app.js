@@ -1,6 +1,8 @@
+require('dotenv').config();
+
 const Fastify = require('fastify');
 const { getToolBySlug, validateInput, renderPrompt, callLLM, validateOutput } = require('./lib/toolkit');
-const { db } = require('./lib/db');
+const { db, pool } = require('./lib/db');
 const app = Fastify({ logger: true });
 
 app.post('/api/tool/:slug', async (req, res) => {
@@ -17,7 +19,21 @@ app.post('/api/tool/:slug', async (req, res) => {
   return { result: finalOutput.data };
 });
 
-app.listen({ port: 3000 }, err => {
-  if (err) throw err;
-  console.log('Server ready on http://localhost:3000');
+const start = async () => {
+  try {
+    await pool.connect();
+    await app.listen({ port: 3000 });
+    console.log('Server ready on http://localhost:3000');
+  } catch (err) {
+    app.log.error(err);
+    process.exit(1);
+  }
+};
+
+start();
+
+app.addHook('onClose', async () => {
+  await pool.end();
 });
+
+
